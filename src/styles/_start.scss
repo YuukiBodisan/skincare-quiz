@@ -1,0 +1,58 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+.start {
+	&-page {
+		height: 526px;
+		background-image: url(../assets/img/background-main.jpg);
+		background-repeat: no-repeat;
+		background-size: cover;
+		@include d-flex;
+	}
+
+	&-wrapper {
+		@include d-flex;
+		max-width: 583px;
+		flex-direction: column;
+		color: $color-white;
+
+		h1 {
+			margin: 0 0 16px 0;
+			text-align: center;
+			font-family: $second-font-medium;
+			font-weight: 600;
+			font-size: 40px;
+			line-height: 110%;
+			text-align: center;
+		}
+
+		p {
+			max-width: 327px;
+			font-family: $main-font-regular;
+			font-weight: 400;
+			font-size: 16px;
+			text-align: center;
+			color: $color-white;
+			margin: 0 0 27px 0;
+		}
+
+		.btn {
+			@include d-flex;
+			border-radius: 8px;
+			width: 174px;
+			height: 47px;
+			background-color: $btn-next-color;
+			text-align: center;
+			text-decoration: none;
+			font-family: $main-font-medium;
+			font-weight: 500;
+			font-size: 16px;
+			color: $second-color;
+			transition: all 0.3s;
+
+			&:hover {
+				transform: translateX(8px);
+			}
+		}
+	}
+}

@@ -1,0 +1,132 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+.questions {
+	&-page {
+		.progress-circle {
+			left: 550px;
+			top: 200px;
+			font-family: $main-font-light;
+			margin-top: 10px;
+			font-weight: 300;
+			font-size: 20px;
+			color: $second-color;
+
+			@media (max-width: 1250px) {
+				left: 400px;
+				top: 100px;
+			}
+
+			@media (max-width: 914px) {
+				left: 0;
+				top: 0;
+			}
+		}
+	}
+	&-wrapper {
+		@include d-flex;
+		flex-direction: column;
+		max-width: 928px;
+		margin: 0 auto;
+
+		h2 {
+			max-width: 583px;
+			font-family: $second-font-light;
+			font-weight: 500;
+			font-size: 40px;
+			line-height: 110%;
+			text-align: center;
+			color: $second-color;
+		}
+
+		ul {
+			padding: 0;
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+			justify-content: center;
+			counter-reset: options;
+
+			li {
+				display: block;
+				counter-increment: options;
+
+				.selected {
+					background-color: $btn-color;
+				}
+
+				button {
+					min-width: 189px;
+					width: max-content;
+					height: 44px;
+					border: 1px solid $btn-color;
+					border-radius: 8px;
+					// padding: 12px 90px 12px 20px;
+					font-family: $main-font-regular;
+					cursor: pointer;
+					font-weight: 400;
+					background: transparent;
+					transition: all 0.3s;
+
+					&::before {
+						content: counter(options, lower-alpha) ". ";
+					}
+
+					&:hover {
+						background-color: $btn-color;
+					}
+				}
+			}
+		}
+
+		.controls {
+			margin-top: 32px;
+			display: flex;
+			gap: 14.5px;
+
+			button:nth-of-type(1) {
+				font-family: $main-font-medium;
+				font-weight: 500;
+				font-size: 16px;
+				text-decoration: underline;
+				text-decoration-skip-ink: none;
+				text-align: center;
+				color: $btn-back-color;
+				background: transparent;
+				border: none;
+				cursor: pointer;
+			}
+
+			button:nth-of-type(2) {
+				position: relative;
+				font-family: $main-font-medium;
+				font-weight: 500;
+				font-size: 16px;
+				text-align: center;
+				color: $second-color;
+				border-radius: 8px;
+				padding: 14px 40px;
+				width: 189px;
+				height: 48px;
+				background: transparent;
+				background-color: $btn-next-color;
+				transition: all 0.3s;
+				border: none;
+				cursor: pointer;
+				text-align: left;
+
+				&:disabled {
+					background-color: $btn-next-color-disabled;
+				}
+
+				&::after {
+					content: "→";
+					position: absolute;
+					right: 24px;
+					font-size: 17px;
+					font-family: serif;
+				}
+			}
+		}
+	}
+}
